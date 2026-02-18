@@ -1,10 +1,10 @@
 <script setup>
+import { Eye, EyeOff, FileText, Image as ImageIcon, Save, Upload, X } from 'lucide-vue-next'
 import { ref, watch } from 'vue'
-import FormToolbox from './components/form-builder/FormToolbox.vue'
 import FormCanvas from './components/form-builder/FormCanvas.vue'
+import FormToolbox from './components/form-builder/FormToolbox.vue'
 import PropertiesPanel from './components/form-builder/PropertiesPanel.vue'
 import { useFormBuilder } from './composables/useFormBuilder'
-import { FileText, Eye, EyeOff, Save, Upload, Image as ImageIcon, X } from 'lucide-vue-next'
 
 const {
   formElements,
@@ -92,7 +92,7 @@ const handleUpdateElement = (updatedElement) => {
 
         <!-- Preview Mode View -->
         <div v-else class="h-full overflow-y-auto p-12 bg-gray-100 flex justify-center">
-          <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-10">
+          <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-10 h-max">
             <h2 class="text-3xl font-bold mb-8 border-b pb-6">Untitled Form</h2>
             <form @submit.prevent class="space-y-8">
               <div v-for="element in formElements" :key="element.id" class="space-y-2">
@@ -197,7 +197,7 @@ const handleUpdateElement = (updatedElement) => {
                 </div>
               </div>
 
-              <div v-if="formElements.length > 0" class="pt-10">
+              <div v-if="formElements.length > 0" class="pt-1">
                 <button
                   type="submit"
                   class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0"
@@ -219,7 +219,9 @@ const handleUpdateElement = (updatedElement) => {
           v-if="!isPreviewMode && isPropertiesOpen"
           class="absolute inset-y-0 right-0 w-96 bg-white shadow-2xl border-l border-gray-200 z-50 flex flex-col"
         >
-          <div class="h-16 flex items-center justify-between px-6 border-b border-gray-100 bg-gray-50">
+          <div
+            class="h-16 flex items-center justify-between px-6 border-b border-gray-100 bg-gray-50"
+          >
             <h2 class="font-bold text-gray-800">Field Settings</h2>
             <button
               @click="closeProperties"
