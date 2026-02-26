@@ -3,12 +3,20 @@ import { ref, computed } from 'vue'
 export function useFormBuilder() {
   const formElements = ref([])
   const selectedElementId = ref(null)
+  const formTitle = ref('Untitled Form')
+  const isDragging = ref(false)
 
   const selectedElement = computed(() => {
     return formElements.value.find((el) => el.id === selectedElementId.value) || null
   })
 
   const toolboxElements = [
+    {
+      type: 'paragraph',
+      label: 'Paragraph Text',
+      content: 'Enter your text content here...',
+      required: false,
+    },
     { type: 'text', label: 'Single Line Text', placeholder: 'Enter text', required: false },
     {
       type: 'textarea',
@@ -97,14 +105,23 @@ export function useFormBuilder() {
     }
   }
 
+  const addElement = (element) => {
+    const newElement = createClone(element)
+    formElements.value.push(newElement)
+    selectElement(newElement.id)
+  }
+
   return {
     formElements,
     selectedElementId,
     selectedElement,
+    formTitle,
+    isDragging,
     toolboxElements,
     createClone,
     selectElement,
     removeElement,
     updateElement,
+    addElement,
   }
 }

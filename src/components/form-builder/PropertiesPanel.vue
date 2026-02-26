@@ -52,6 +52,18 @@ const updateOption = (index, key, value) => {
           />
         </div>
 
+        <div v-if="element.type === 'paragraph'">
+          <label class="d-block extra-small fw-bold text-uppercase text-secondary tracking-wider mb-1"
+            >Content</label
+          >
+          <textarea
+            :value="element.content"
+            @input="updateProperty('content', $event.target.value)"
+            class="form-control form-control-sm"
+            rows="5"
+          ></textarea>
+        </div>
+
         <div v-if="element.placeholder !== undefined">
           <label class="d-block extra-small fw-bold text-uppercase text-secondary tracking-wider mb-1"
             >Placeholder</label

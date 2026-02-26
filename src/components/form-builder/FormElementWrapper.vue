@@ -73,7 +73,7 @@ defineEmits(['select', 'remove'])
             <div
               :class="[
                 'border me-2 flex-shrink-0 bg-light',
-                element.type === 'radio' ? 'rounded-circle' : 'rounded',
+                element.type === 'radio' ? 'rounded-circle' : 'rounded-1',
               ]"
               style="width: 14px; height: 14px"
             ></div>
@@ -93,6 +93,12 @@ defineEmits(['select', 'remove'])
             style="width: 24px; height: 24px"
           />
           <span class="extra-small text-muted">{{ element.placeholder || 'Click or drag to upload' }}</span>
+        </div>
+      </template>
+
+      <template v-else-if="element.type === 'paragraph'">
+        <div class="small text-muted whitespace-pre-wrap">
+          {{ element.content }}
         </div>
       </template>
     </div>
@@ -154,6 +160,12 @@ defineEmits(['select', 'remove'])
 
 .extra-small {
   font-size: 0.75rem;
+}
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .pe-none {

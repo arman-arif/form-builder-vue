@@ -14,6 +14,7 @@ import {
   Calendar,
   Upload,
   Image as ImageIcon,
+  Text,
 } from 'lucide-vue-next'
 
 defineProps({
@@ -25,7 +26,13 @@ defineProps({
     type: Function,
     required: true,
   },
+  isDragging: {
+    type: Boolean,
+    default: false,
+  },
 })
+
+const emit = defineEmits(['add', 'update:isDragging'])
 
 const getIcon = (type) => {
   switch (type) {
@@ -55,6 +62,8 @@ const getIcon = (type) => {
       return Upload
     case 'image':
       return ImageIcon
+    case 'paragraph':
+      return Text
     default:
       return Type
   }
@@ -65,7 +74,7 @@ const getIcon = (type) => {
   <aside class="bg-white border-end overflow-auto h-100 d-flex flex-column" style="width: 280px">
     <div class="p-3 border-bottom bg-light">
       <h2 class="h6 fw-bold mb-0">Fields</h2>
-      <p class="extra-small text-muted mb-0">Drag fields to the canvas</p>
+      <p class="extra-small text-muted mb-0">Drag or click fields to add to the canvas</p>
     </div>
     <div class="p-3 flex-grow-1">
       <draggable
@@ -75,10 +84,13 @@ const getIcon = (type) => {
         :sort="false"
         :clone="clone"
         item-key="type"
+        @start="emit('update:isDragging', true)"
+        @end="emit('update:isDragging', false)"
       >
         <template #item="{ element }">
           <div
-            class="d-flex align-items-center p-2 bg-white border rounded shadow-sm cursor-grab toolbox-item transition-all"
+            class="d-flex align-items-center p-2 bg-white border rounded shadow-sm cursor-pointer toolbox-item transition-all"
+            @click="emit('add', element)"
           >
             <div
               class="d-flex align-items-center justify-content-center bg-light rounded me-3 toolbox-icon"
@@ -95,12 +107,8 @@ const getIcon = (type) => {
 </template>
 
 <style scoped>
-.cursor-grab {
-  cursor: grab;
-}
-
-.cursor-grab:active {
-  cursor: grabbing;
+.cursor-pointer {
+  cursor: pointer;
 }
 
 .extra-small {
