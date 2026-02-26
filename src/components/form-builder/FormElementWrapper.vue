@@ -17,41 +17,33 @@ defineEmits(['select', 'remove'])
 
 <template>
   <div
-    class="relative group border-2 rounded-lg p-4 transition-all cursor-pointer mb-4"
+    class="position-relative rounded-3 p-3 transition-all cursor-pointer mb-3 border border-2 element-wrapper"
     :class="[
       selected
-        ? 'border-blue-500 bg-blue-50/30 ring-1 ring-blue-500 shadow-md'
-        : 'border-transparent hover:border-gray-300 bg-white hover:bg-gray-50 shadow-sm',
+        ? 'border-primary bg-primary bg-opacity-10 shadow-sm selected'
+        : 'border-transparent bg-white shadow-sm',
     ]"
     @click.stop="$emit('select', element.id)"
   >
     <!-- Label and Required asterisk -->
-    <div class="flex items-center mb-1">
-      <label class="block text-sm font-semibold text-gray-700">
+    <div class="d-flex align-items-center mb-2">
+      <label class="d-block small fw-bold text-dark mb-0">
         {{ element.label }}
-        <span v-if="element.required" class="text-red-500 ml-1">*</span>
+        <span v-if="element.required" class="text-danger ms-1">*</span>
       </label>
     </div>
 
     <!-- Element Input Preview -->
-    <div class="pointer-events-none">
-      <template
-        v-if="
-          ['text', 'email', 'phone', 'number', 'currency', 'date'].includes(element.type)
-        "
-      >
-        <div class="relative">
-          <span
-            v-if="element.type === 'currency'"
-            class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-          >
+    <div class="pe-none">
+      <template v-if="['text', 'email', 'phone', 'number', 'currency', 'date'].includes(element.type)">
+        <div class="input-group input-group-sm">
+          <span v-if="element.type === 'currency'" class="input-group-text bg-light text-muted">
             {{ element.currencySymbol || '$' }}
           </span>
           <input
             type="text"
             :placeholder="element.placeholder"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-400 text-sm"
-            :class="{ 'pl-8': element.type === 'currency' }"
+            class="form-control bg-light text-muted"
           />
         </div>
       </template>
@@ -60,31 +52,30 @@ defineEmits(['select', 'remove'])
         <textarea
           :placeholder="element.placeholder"
           rows="3"
-          class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-400 text-sm"
+          class="form-control form-control-sm bg-light text-muted"
         ></textarea>
       </template>
 
       <template v-else-if="element.type === 'dropdown'">
-        <select
-          class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-400 text-sm appearance-none"
-        >
+        <select class="form-select form-select-sm bg-light text-muted">
           <option>{{ element.placeholder || 'Select an option' }}</option>
           <option v-for="opt in element.options" :key="opt.value">{{ opt.label }}</option>
         </select>
       </template>
 
       <template v-else-if="['radio', 'checkbox', 'multiple-choice'].includes(element.type)">
-        <div class="space-y-2">
+        <div class="d-flex flex-column gap-1">
           <div
             v-for="opt in element.options"
             :key="opt.value"
-            class="flex items-center text-sm text-gray-600"
+            class="d-flex align-items-center small text-muted"
           >
             <div
               :class="[
-                'w-4 h-4 border border-gray-300 mr-2 flex-shrink-0',
-                element.type === 'radio' ? 'rounded-full' : 'rounded',
+                'border me-2 flex-shrink-0 bg-light',
+                element.type === 'radio' ? 'rounded-circle' : 'rounded',
               ]"
+              style="width: 14px; height: 14px"
             ></div>
             {{ opt.label }}
           </div>
@@ -93,37 +84,79 @@ defineEmits(['select', 'remove'])
 
       <template v-else-if="element.type === 'file' || element.type === 'image'">
         <div
-          class="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 flex flex-col items-center justify-center bg-gray-50"
+          class="w-100 border border-2 border-dashed rounded p-3 d-flex flex-column align-items-center justify-content-center bg-light"
+          style="border-style: dashed !important"
         >
           <component
             :is="element.type === 'image' ? ImageIcon : Upload"
-            class="w-6 h-6 text-gray-400 mb-1"
+            class="text-muted mb-1"
+            style="width: 24px; height: 24px"
           />
-          <span class="text-xs text-gray-500">{{ element.placeholder || 'Click or drag to upload' }}</span>
+          <span class="extra-small text-muted">{{ element.placeholder || 'Click or drag to upload' }}</span>
         </div>
       </template>
     </div>
 
     <!-- Actions (only visible on hover or if selected) -->
     <div
-      class="absolute -top-3 right-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity"
+      class="position-absolute top-0 end-0 mt-n2 me-2 d-flex gap-1 action-buttons transition-all"
       :class="{ 'opacity-100': selected }"
     >
       <button
-        class="bg-red-500 text-white p-1 rounded-md hover:bg-red-600 shadow-sm transition-colors"
+        class="btn btn-danger btn-sm p-1 d-flex align-items-center justify-content-center shadow-sm"
+        style="width: 28px; height: 28px"
         @click.stop="$emit('remove', element.id)"
       >
-        <Trash2 class="w-4 h-4" />
+        <Trash2 style="width: 14px; height: 14px" />
       </button>
     </div>
 
     <!-- Drag Handle (visual cue) -->
-    <div
-      class="absolute -left-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity"
-    >
-      <div class="cursor-move p-1 bg-white border border-gray-200 rounded shadow-sm">
-        <GripVertical class="w-4 h-4 text-gray-400" />
+    <div class="position-absolute start-0 top-50 translate-middle-y ms-n3 drag-handle transition-all">
+      <div class="cursor-move p-1 bg-white border rounded shadow-sm d-flex align-items-center justify-content-center" style="width: 24px; height: 32px">
+        <GripVertical class="text-muted" style="width: 16px; height: 16px" />
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.element-wrapper {
+  transition: all 0.2s ease;
+}
+
+.element-wrapper:not(.selected):hover {
+  border-color: #dee2e6 !important;
+  background-color: #f8f9fa !important;
+}
+
+.action-buttons, .drag-handle {
+  opacity: 0;
+}
+
+.element-wrapper:hover .action-buttons,
+.element-wrapper:hover .drag-handle,
+.element-wrapper.selected .action-buttons {
+  opacity: 1;
+}
+
+.mt-n2 {
+  margin-top: -0.75rem !important;
+}
+
+.ms-n3 {
+  margin-left: -0.75rem !important;
+}
+
+.cursor-move {
+  cursor: move;
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+.pe-none {
+  pointer-events: none;
+}
+</style>

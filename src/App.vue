@@ -39,48 +39,45 @@ const handleUpdateElement = (updatedElement) => {
 </script>
 
 <template>
-  <div class="h-screen flex flex-col bg-gray-50 text-gray-900 overflow-hidden font-sans">
+  <div class="vh-100 d-flex flex-column bg-light text-dark overflow-hidden">
     <!-- Top Navigation Bar -->
     <header
-      class="h-16 bg-white border-b border-gray-200 px-6 flex items-center justify-between z-10"
+      class="bg-white border-bottom px-4 d-flex align-items-center justify-content-between z-1"
+      style="height: 64px"
     >
-      <div class="flex items-center space-x-3">
-        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-          <FileText class="w-5 h-5 text-white" />
+      <div class="d-flex align-items-center gap-2">
+        <div
+          class="bg-primary rounded d-flex align-items-center justify-content-center"
+          style="width: 32px; height: 32px"
+        >
+          <FileText class="text-white" style="width: 20px; height: 20px" />
         </div>
-        <h1 class="text-xl font-bold tracking-tight">FormBuilder</h1>
+        <h1 class="h4 mb-0 fw-bold">FormBuilder</h1>
       </div>
 
-      <div class="flex items-center space-x-4">
+      <div class="d-flex align-items-center gap-3">
         <button
           @click="isPreviewMode = !isPreviewMode"
-          class="flex items-center px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
-          :class="
-            isPreviewMode
-              ? 'bg-blue-600 text-white hover:bg-blue-700'
-              : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
-          "
+          class="btn d-flex align-items-center"
+          :class="isPreviewMode ? 'btn-primary' : 'btn-outline-secondary'"
         >
-          <component :is="isPreviewMode ? EyeOff : Eye" class="w-4 h-4 mr-2" />
+          <component :is="isPreviewMode ? EyeOff : Eye" class="me-2" style="width: 16px; height: 16px" />
           {{ isPreviewMode ? 'Back to Editor' : 'Preview Form' }}
         </button>
-        <button
-          v-if="!isPreviewMode"
-          class="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors shadow-sm"
-        >
-          <Save class="w-4 h-4 mr-2" />
+        <button v-if="!isPreviewMode" class="btn btn-success d-flex align-items-center shadow-sm">
+          <Save class="me-2" style="width: 16px; height: 16px" />
           Save Form
         </button>
       </div>
     </header>
 
     <!-- Main Content Area -->
-    <div class="flex-1 flex overflow-hidden relative">
+    <div class="flex-grow-1 d-flex overflow-hidden position-relative">
       <!-- Toolbox (Left) -->
       <FormToolbox v-if="!isPreviewMode" :elements="toolboxElements" :clone="createClone" />
 
       <!-- Canvas (Middle) -->
-      <div class="flex-1 overflow-hidden">
+      <div class="flex-grow-1 overflow-hidden">
         <FormCanvas
           v-if="!isPreviewMode"
           :elements="formElements"
@@ -91,14 +88,14 @@ const handleUpdateElement = (updatedElement) => {
         />
 
         <!-- Preview Mode View -->
-        <div v-else class="h-full overflow-y-auto p-12 bg-gray-100 flex justify-center">
-          <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-10">
-            <h2 class="text-3xl font-bold mb-8 border-b pb-6">Untitled Form</h2>
-            <form @submit.prevent class="space-y-8">
-              <div v-for="element in formElements" :key="element.id" class="space-y-2">
-                <label class="block text-sm font-bold text-gray-700">
+        <div v-else class="h-100 overflow-auto p-5 bg-light d-flex justify-content-center">
+          <div class="w-100 shadow bg-white rounded-4 p-5" style="max-width: 800px">
+            <h2 class="h1 fw-bold mb-4 border-bottom pb-3">Untitled Form</h2>
+            <form @submit.prevent class="d-flex flex-column gap-4">
+              <div v-for="element in formElements" :key="element.id">
+                <label class="form-label fw-bold">
                   {{ element.label }}
-                  <span v-if="element.required" class="text-red-500">*</span>
+                  <span v-if="element.required" class="text-danger">*</span>
                 </label>
 
                 <!-- Render Inputs based on type -->
@@ -106,19 +103,19 @@ const handleUpdateElement = (updatedElement) => {
                   <input
                     :type="element.type === 'phone' ? 'tel' : element.type"
                     :placeholder="element.placeholder"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="form-control form-control-lg"
                   />
                 </div>
 
-                <div v-else-if="element.type === 'currency'" class="relative">
-                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">
+                <div v-else-if="element.type === 'currency'" class="input-group input-group-lg">
+                  <span class="input-group-text">
                     {{ element.currencySymbol || '$' }}
                   </span>
                   <input
                     type="number"
                     step="0.01"
                     :placeholder="element.placeholder"
-                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="form-control"
                   />
                 </div>
 
@@ -126,14 +123,12 @@ const handleUpdateElement = (updatedElement) => {
                   <textarea
                     :placeholder="element.placeholder"
                     rows="4"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    class="form-control form-control-lg"
                   ></textarea>
                 </div>
 
                 <div v-else-if="element.type === 'dropdown'">
-                  <select
-                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
-                  >
+                  <select class="form-select form-select-lg">
                     <option value="" disabled selected>
                       {{ element.placeholder || 'Select an option' }}
                     </option>
@@ -143,18 +138,15 @@ const handleUpdateElement = (updatedElement) => {
                   </select>
                 </div>
 
-                <div v-else-if="element.type === 'radio'" class="space-y-2 pt-1">
-                  <div v-for="opt in element.options" :key="opt.value" class="flex items-center">
+                <div v-else-if="element.type === 'radio'" class="mt-2">
+                  <div v-for="opt in element.options" :key="opt.value" class="form-check">
                     <input
                       type="radio"
                       :id="element.id + opt.value"
                       :name="element.id"
-                      class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300"
+                      class="form-check-input"
                     />
-                    <label
-                      :for="element.id + opt.value"
-                      class="ml-3 text-sm text-gray-600 cursor-pointer"
-                    >
+                    <label :for="element.id + opt.value" class="form-check-label">
                       {{ opt.label }}
                     </label>
                   </div>
@@ -162,18 +154,11 @@ const handleUpdateElement = (updatedElement) => {
 
                 <div
                   v-else-if="['checkbox', 'multiple-choice'].includes(element.type)"
-                  class="space-y-2 pt-1"
+                  class="mt-2"
                 >
-                  <div v-for="opt in element.options" :key="opt.value" class="flex items-center">
-                    <input
-                      type="checkbox"
-                      :id="element.id + opt.value"
-                      class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                    />
-                    <label
-                      :for="element.id + opt.value"
-                      class="ml-3 text-sm text-gray-600 cursor-pointer"
-                    >
+                  <div v-for="opt in element.options" :key="opt.value" class="form-check">
+                    <input type="checkbox" :id="element.id + opt.value" class="form-check-input" />
+                    <label :for="element.id + opt.value" class="form-check-label">
                       {{ opt.label }}
                     </label>
                   </div>
@@ -181,31 +166,30 @@ const handleUpdateElement = (updatedElement) => {
 
                 <div v-else-if="element.type === 'file' || element.type === 'image'">
                   <div
-                    class="w-full border-2 border-dashed border-gray-300 rounded-xl p-8 flex flex-col items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer"
+                    class="w-100 border border-2 border-dashed rounded-4 p-5 d-flex flex-column align-items-center justify-content-center bg-light cursor-pointer"
+                    style="border-style: dashed !important"
                   >
                     <component
                       :is="element.type === 'image' ? ImageIcon : Upload"
-                      class="w-10 h-10 text-gray-400 mb-3"
+                      class="text-secondary mb-3"
+                      style="width: 40px; height: 40px"
                     />
-                    <p class="text-sm text-gray-500">
+                    <p class="small text-secondary mb-1">
                       {{ element.placeholder || 'Click to upload or drag and drop' }}
                     </p>
-                    <p class="text-xs text-gray-400 mt-1">
+                    <p class="extra-small text-muted">
                       Max file size: {{ element.maxFileSize }}MB
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div v-if="formElements.length > 0" class="pt-10">
-                <button
-                  type="submit"
-                  class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0"
-                >
+              <div v-if="formElements.length > 0" class="pt-4">
+                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow">
                   Submit Form
                 </button>
               </div>
-              <div v-else class="text-center py-20 text-gray-400 italic">
+              <div v-else class="text-center py-5 text-muted fst-italic">
                 No fields to display in preview.
               </div>
             </form>
@@ -217,18 +201,19 @@ const handleUpdateElement = (updatedElement) => {
       <transition name="slide">
         <div
           v-if="!isPreviewMode && isPropertiesOpen"
-          class="absolute inset-y-0 right-0 w-96 bg-white shadow-2xl border-l border-gray-200 z-50 flex flex-col"
+          class="position-absolute top-0 end-0 h-100 bg-white shadow-lg border-start z-3 d-flex flex-column"
+          style="width: 384px"
         >
-          <div class="h-16 flex items-center justify-between px-6 border-b border-gray-100 bg-gray-50">
-            <h2 class="font-bold text-gray-800">Field Settings</h2>
-            <button
-              @click="closeProperties"
-              class="p-2 hover:bg-gray-200 rounded-full transition-colors"
-            >
-              <X class="w-5 h-5 text-gray-500" />
+          <div
+            class="d-flex align-items-center justify-content-between px-4 border-bottom bg-light"
+            style="height: 64px"
+          >
+            <h2 class="h6 fw-bold mb-0">Field Settings</h2>
+            <button @click="closeProperties" class="btn btn-link p-2 text-secondary">
+              <X style="width: 20px; height: 20px" />
             </button>
           </div>
-          <div class="flex-1 overflow-y-auto">
+          <div class="flex-grow-1 overflow-auto">
             <PropertiesPanel :element="selectedElement" @update="handleUpdateElement" />
           </div>
         </div>
@@ -239,7 +224,8 @@ const handleUpdateElement = (updatedElement) => {
         <div
           v-if="!isPreviewMode && isPropertiesOpen"
           @click="closeProperties"
-          class="absolute inset-0 bg-gray-900/20 backdrop-blur-sm z-40"
+          class="position-absolute inset-0 bg-dark bg-opacity-25 z-2"
+          style="backdrop-filter: blur(2px); top: 0; left: 0; right: 0; bottom: 0"
         ></div>
       </transition>
     </div>
@@ -247,13 +233,11 @@ const handleUpdateElement = (updatedElement) => {
 </template>
 
 <style>
-/* Global styles to ensure Tailwind works correctly */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Remove Tailwind directives */
 
 body {
-  @apply antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::-webkit-scrollbar {
@@ -293,5 +277,13 @@ body {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.extra-small {
+  font-size: 0.75rem;
 }
 </style>

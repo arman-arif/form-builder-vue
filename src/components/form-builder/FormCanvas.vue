@@ -18,19 +18,20 @@ defineEmits(['update:elements', 'select', 'remove'])
 </script>
 
 <template>
-  <main class="flex-1 bg-gray-50 overflow-y-auto h-full p-8 flex justify-center">
-    <div class="w-full max-w-3xl">
-      <div class="bg-white rounded-xl shadow-sm border border-gray-200 min-h-[calc(100vh-8rem)]">
-        <div class="p-6 border-b border-gray-100">
-          <h1 class="text-2xl font-bold text-gray-800">Untitled Form</h1>
-          <p class="text-sm text-gray-500">Drag and drop elements to build your form</p>
+  <main class="flex-grow-1 bg-light overflow-auto h-100 p-4 d-flex justify-content-center">
+    <div class="w-100" style="max-width: 800px">
+      <div class="bg-white rounded-4 shadow-sm border" style="min-height: calc(100vh - 128px)">
+        <div class="p-4 border-bottom">
+          <h1 class="h3 fw-bold text-dark mb-1">Untitled Form</h1>
+          <p class="small text-muted mb-0">Drag and drop elements to build your form</p>
         </div>
 
         <draggable
           :list="elements"
           group="form-elements"
           item-key="id"
-          class="p-6 min-h-[400px]"
+          class="p-4"
+          style="min-height: 400px"
           ghost-class="ghost"
           @change="$emit('update:elements', elements)"
         >
@@ -45,10 +46,11 @@ defineEmits(['update:elements', 'select', 'remove'])
           <template #footer>
             <div
               v-if="elements.length === 0"
-              class="h-64 flex flex-col items-center justify-center border-2 border-dashed border-gray-200 rounded-xl text-gray-400"
+              class="d-flex flex-column align-items-center justify-content-center border border-2 border-dashed rounded-4 text-muted"
+              style="height: 256px; border-style: dashed !important"
             >
-              <Plus class="w-12 h-12 mb-2 text-gray-300" />
-              <p>Drag your first field here</p>
+              <Plus class="text-light mb-2" style="width: 48px; height: 48px" />
+              <p class="mb-0">Drag your first field here</p>
             </div>
           </template>
         </draggable>
@@ -56,6 +58,14 @@ defineEmits(['update:elements', 'select', 'remove'])
     </div>
   </main>
 </template>
+
+<style scoped>
+.ghost {
+  opacity: 0.5;
+  background: #e7f1ff;
+  border: 2px dashed #0d6efd !important;
+}
+</style>
 
 <style scoped>
 .ghost {
